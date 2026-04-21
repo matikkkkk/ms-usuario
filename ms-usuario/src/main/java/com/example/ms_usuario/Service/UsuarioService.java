@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.ms_usuario.Client.JuegoFeingClient;
 import com.example.ms_usuario.Model.Usuario;
-import com.example.ms_usuario.Model.DTO.juegoDTO;
+import com.example.ms_usuario.Model.DTO.JuegoDTO;
 import com.example.ms_usuario.Repository.UsuarioRepository;
 
 @Service
@@ -31,7 +31,7 @@ public Map<String, Object> buscarUsuarioCompleto(Integer id) {
  Usuario usuario = repository.findById(id).orElse( null); 
  Map<String, Object> respuesta =new HashMap<>();
 if (usuario != null) {
-    List<juegoDTO> juegosDetalle=usuario.getJuegosIds().stream()
+    List<JuegoDTO> juegosDetalle=usuario.getJuegosIds().stream()
     .map(JuegoId-> juegoClient.obtenerJuegoPorId(JuegoId))
     .collect(Collectors.toList());
     respuesta.put("id",usuario.getId());
