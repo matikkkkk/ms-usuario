@@ -1,5 +1,6 @@
 package com.example.ms_usuario.Model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.Column;
@@ -27,7 +28,7 @@ public class Perfil {
      @Column(nullable = false)
     private Boolean activo;
 
-    @JsonManagedReference
+    @JsonBackReference
     @OneToOne
     @JoinColumn(name="usuario_id")
     private Usuario usuario;
