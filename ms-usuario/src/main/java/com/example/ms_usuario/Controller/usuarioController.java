@@ -1,5 +1,6 @@
 package com.example.ms_usuario.Controller;
 
+import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,5 +39,10 @@ public class usuarioController {
         }
         return ResponseEntity.ok(respueta);
     }
+    @GetMapping
+public ResponseEntity<List<Usuario>> listarUsuarios() {
+    List<Usuario> usuarios = service.findAll();
+    return ResponseEntity.ok(usuarios);
+}
 
 }

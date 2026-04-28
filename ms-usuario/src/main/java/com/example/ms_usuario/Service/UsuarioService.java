@@ -42,4 +42,7 @@ if (usuario != null) {
 }
 return respuesta;
 }
+public List<Usuario> findAll() {
+    return repository.findAll();
+}
 }
